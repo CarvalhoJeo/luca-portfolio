@@ -40,6 +40,19 @@ h1, h2, p { margin: 0; font-size: 1em; }
 h1 { color: var(--strong); font-weight: 700; }
 h2 { color: var(--dim); font-weight: 400; margin-bottom: 0.6rem; }
 
+/* idle terminal cursor after the name: focused, blinking, not typing */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 0.35ch;
+  vertical-align: text-bottom;
+  background: var(--fg);
+  animation: blink 1.06s steps(1, end) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
 header { display: flex; flex-direction: column; gap: 0.2rem; }
 .dim { color: var(--dim); }
 
